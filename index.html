@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>رسالة حب برمجية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="letter">
+                    <div class="text">
+                        <strong>To: ميري </strong>
+                        <p>غيبوبتي الحلوه شتقتلك كثير</p>
+                        <p>جعبالي كثير احضنك و ابوسك</p>
+                        <p>احلام سعيده يعمري.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="heart"></div>
+        </div>
+
+        <div class="buttons">
+            <button id="open">OPEN</button>
+            <button id="close">CLOSE</button>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.querySelector('.envelope-wrapper');
+        document.querySelector('#open').onclick = () => envelope.classList.add('flap');
+        document.querySelector('#close').onclick = () => envelope.classList.remove('flap');
+    </script>
+</body>
+</html>

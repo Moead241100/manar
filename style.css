@@ -1,0 +1,106 @@
+:root {
+    --bg-color: #f2e9f2;
+    --env-color: #f5a3a2; 
+    --env-dark: #e88b8a;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    position: relative;
+    width: 280px;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background-color: var(--env-dark);
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    /* لإخفاء أي بروز من الورقة في الأسفل */
+    overflow: visible; 
+}
+
+/* الرسالة - الكود المقتبس من صورتك */
+.letter {
+    position: absolute;
+    background-color: #fff;
+    width: 90%;
+    height: 90%;
+    left: 5%;
+    top: 5%;
+    border-radius: 6px;
+    font-family: "Dancing Script", cursive;
+    z-index: 1;
+    transition: transform 0.4s ease;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* جيب المظروف الأمامي */
+.envelope::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    left: 0;
+    /* الكود المذكور في صورتك */
+    border-left: 140px solid var(--env-color);
+    border-right: 140px solid var(--env-color);
+    border-top: 90px solid transparent;
+    border-bottom: 90px solid var(--env-color);
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* غطاء المظروف العلوي */
+.envelope::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid var(--env-dark);
+    transform-origin: top;
+    transition: transform 0.4s ease;
+}
+
+/* تأثيرات الفتح */
+.flap .envelope::after {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.flap .letter {
+    transform: translateY(-100px);
+    z-index: 2;
+}
+
+/* تنسيق الأزرار */
+.buttons {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    background: white;
+    border: 2px solid var(--env-dark);
+    color: var(--env-dark);
+    padding: 8px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
